@@ -69,6 +69,10 @@ class NightLightBlendEffect extends Clutter.Effect {
         super.vfunc_set_actor(actor);
     }
 
+    destroy() {
+        this._pipeline = null;
+    }
+
     vfunc_paint_node(node, paintContext) {
         const actor = this.get_actor();
         if (!actor)
@@ -560,6 +564,7 @@ export default class GnomeBlendNightLightExtension extends Extension {
         if (!this._effect)
             return;
         Main.uiGroup.remove_effect_by_name(EFFECT_NAME);
+        this._effect.destroy();
         this._effect = null;
         Main.uiGroup.queue_redraw();
     }
