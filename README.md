@@ -4,6 +4,8 @@ A GNOME Shell 50 extension that brings native-feeling **Night Light** support to
 
 > **Note for KDE Plasma users:** KDE Plasma already supports Night Color natively via KWin's KMS CTM support — this extension is only needed for **GNOME**.
 
+![GNOME Blend Night Light Quick Settings](screenshots/gnome-blend-night-light.png)
+
 ## Why this exists
 
 Apple Silicon's `apple-drm` display driver does not expose legacy KMS `GAMMA_LUT` properties, and on GNOME 50 (`mutter-50.x`), Mutter reports `NightLightSupported = false` (native KMS CTM Night Light support landed upstream for GNOME 51 via Mutter MR `!5205`). Because of that, GNOME Settings hides the Night Light toggle and built-in Night Light has no effect.
