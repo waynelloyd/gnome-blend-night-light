@@ -1,7 +1,7 @@
 {
   "uuid": "gnome-blend-night-light@waynelloyd.github.com",
   "name": "GNOME Blend Night Light",
-  "description": "Zero-FBO multiplicative-blend Night Light for GNOME 50 on displays lacking KMS GAMMA_LUT (e.g., Apple Silicon on Gravity Linux & Fedora Asahi Remix).",
+  "description": "Working Night Light for GNOME 50 on Apple Silicon Macs (Gravity Linux, Fedora Asahi Remix) and other displays where built-in Night Light isn't supported. Includes a Quick Settings color temperature slider and automatic sunrise-to-sunset scheduling.",
   "shell-version": [
     "50"
   ],
