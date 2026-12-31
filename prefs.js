@@ -230,5 +230,40 @@ export default class GnomeBlendNightLightPreferences extends ExtensionPreference
         settings.connect('changed::manual-latitude', updateSunPreview);
         settings.connect('changed::manual-longitude', updateSunPreview);
         updateSunPreview();
+
+        // --- About group ---
+        const repoUrl = this.metadata.url || 'https://github.com/waynelloyd/gnome-blend-night-light';
+        const aboutGroup = new Adw.PreferencesGroup({
+            title: 'About',
+        });
+        page.add(aboutGroup);
+
+        const repoRow = new Adw.ActionRow({
+            title: 'GitHub Repository',
+            subtitle: repoUrl,
+            activatable: true,
+        });
+        repoRow.add_suffix(new Gtk.Image({icon_name: 'external-link-symbolic'}));
+        repoRow.connect('activated', () => {
+            Gio.AppInfo.launch_default_for_uri(repoUrl, null);
+        });
+        aboutGroup.add(repoRow);
+
+        const issuesRow = new Adw.ActionRow({
+            title: 'Report an Issue',
+            subtitle: `${repoUrl}/issues`,
+            activatable: true,
+        });
+        issuesRow.add_suffix(new Gtk.Image({icon_name: 'external-link-symbolic'}));
+        issuesRow.connect('activated', () => {
+            Gio.AppInfo.launch_default_for_uri(`${repoUrl}/issues`, null);
+        });
+        aboutGroup.add(issuesRow);
+
+        const versionRow = new Adw.ActionRow({
+            title: this.metadata.name || 'GNOME Blend Night Light',
+            subtitle: `Version ${this.metadata.version ?? 1} • GPL-2.0-or-later`,
+        });
+        aboutGroup.add(versionRow);
     }
 }
