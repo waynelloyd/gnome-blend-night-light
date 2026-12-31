@@ -18,6 +18,7 @@ const MODE_NICKS = ['automatic', 'manual', 'always'];
 export default class GnomeBlendNightLightPreferences extends ExtensionPreferences {
     fillPreferencesWindow(window) {
         const settings = this.getSettings();
+        window._settings = settings;
 
         const page = new Adw.PreferencesPage({
             title: 'Night Light',
@@ -226,9 +227,16 @@ export default class GnomeBlendNightLightPreferences extends ExtensionPreference
             }
         };
 
-        settings.connect('changed::use-manual-location', updateSunPreview);
-        settings.connect('changed::manual-latitude', updateSunPreview);
-        settings.connect('changed::manual-longitude', updateSunPreview);
+        const signalIds = [
+            settings.connect('changed::use-manual-location', updateSunPreview),
+            settings.connect('changed::manual-latitude', updateSunPreview),
+            settings.connect('changed::manual-longitude', updateSunPreview),
+        ];
+        window.connect('close-request', () => {
+            for (const id of signalIds)
+                settings.disconnect(id);
+            return false;
+        });
         updateSunPreview();
 
         // --- About group ---
@@ -260,9 +268,10 @@ export default class GnomeBlendNightLightPreferences extends ExtensionPreference
         });
         aboutGroup.add(issuesRow);
 
+        const versionStr = this.metadata['version-name'] ?? this.metadata.version ?? '1.0';
         const versionRow = new Adw.ActionRow({
             title: this.metadata.name || 'GNOME Blend Night Light',
-            subtitle: `Version ${this.metadata.version ?? 1} • GPL-2.0-or-later`,
+            subtitle: `Version ${versionStr} • GPL-2.0-or-later`,
         });
         aboutGroup.add(versionRow);
     }

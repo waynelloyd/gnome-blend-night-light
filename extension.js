@@ -63,6 +63,12 @@ class NightLightBlendEffect extends Clutter.Effect {
         this.get_actor()?.queue_redraw();
     }
 
+    vfunc_set_actor(actor) {
+        if (!actor)
+            this._pipeline = null;
+        super.vfunc_set_actor(actor);
+    }
+
     vfunc_paint_node(node, paintContext) {
         const actor = this.get_actor();
         if (!actor)
@@ -217,11 +223,12 @@ class NightLightToggle extends QuickSettings.QuickMenuToggle {
     }
 
     destroy() {
-        if (this._settingsChangedIds) {
+        if (this._settingsChangedIds && this._settings) {
             for (const id of this._settingsChangedIds)
                 this._settings.disconnect(id);
             this._settingsChangedIds = null;
         }
+        this._settings = null;
         super.destroy();
     }
 });
@@ -255,6 +262,7 @@ export default class GnomeBlendNightLightExtension extends Extension {
     enable() {
         this._settings = this.getSettings();
         this._gsdSettings = this._loadGsdColorSettings();
+        this._cancellable = new Gio.Cancellable();
         this._effect = null;
         this._timerId = null;
         this._gsdProxy = null;
@@ -309,20 +317,24 @@ export default class GnomeBlendNightLightExtension extends Extension {
         }
 
         try {
-            this._gsdProxy = new GsdColorProxy(
+            new GsdColorProxy(
                 Gio.DBus.session,
                 GSD_COLOR_BUS,
                 GSD_COLOR_PATH,
-                (_proxy, error) => {
+                (proxy, error) => {
+                    if (!this._settings || this._cancellable?.is_cancelled())
+                        return;
                     if (error) {
                         this._gsdProxy = null;
                         return;
                     }
-                    this._gsdSignalId = this._gsdProxy.connect('g-properties-changed', () => {
+                    this._gsdProxy = proxy;
+                    this._gsdSignalId = proxy.connect('g-properties-changed', () => {
                         this._sync();
                     });
                     this._sync();
-                }
+                },
+                this._cancellable
             );
         } catch (_e) {
             this._gsdProxy = null;
@@ -581,6 +593,10 @@ export default class GnomeBlendNightLightExtension extends Extension {
     }
 
     disable() {
+        if (this._cancellable) {
+            this._cancellable.cancel();
+            this._cancellable = null;
+        }
         if (this._timerId) {
             GLib.Source.remove(this._timerId);
             this._timerId = null;

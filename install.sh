@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-UUID="gnome-blend-night-light@local"
+UUID="gnome-blend-night-light@waynelloyd.github.com"
 SRC_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BUNDLE="${SRC_DIR}/${UUID}.shell-extension.zip"
 

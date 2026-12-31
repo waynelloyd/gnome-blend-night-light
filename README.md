@@ -42,11 +42,11 @@ cd gnome-blend-night-light
 1. **Log out and log back in once** so GNOME Shell on Wayland discovers the newly installed extension.
 2. Enable it:
    ```bash
-   gnome-extensions enable gnome-blend-night-light@local
+   gnome-extensions enable gnome-blend-night-light@waynelloyd.github.com
    ```
 3. Configure preferences from **Quick Settings → Night Light → Night Light Settings…** or via:
    ```bash
-   gnome-extensions prefs gnome-blend-night-light@local
+   gnome-extensions prefs gnome-blend-night-light@waynelloyd.github.com
    ```
 
 ### Setting up Sunset to Sunrise

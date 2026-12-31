@@ -1,5 +1,5 @@
 {
-  "uuid": "gnome-blend-night-light@local",
+  "uuid": "gnome-blend-night-light@waynelloyd.github.com",
   "name": "GNOME Blend Night Light",
   "description": "Zero-FBO multiplicative-blend Night Light for GNOME 50 on displays lacking KMS GAMMA_LUT (e.g., Apple Silicon on Gravity Linux & Fedora Asahi Remix).",
   "shell-version": [
@@ -7,5 +7,5 @@
   ],
   "settings-schema": "org.gnome.shell.extensions.gnome-blend-night-light",
   "url": "https://github.com/waynelloyd/gnome-blend-night-light",
-  "version": 1
+  "version-name": "1.0"
 }
