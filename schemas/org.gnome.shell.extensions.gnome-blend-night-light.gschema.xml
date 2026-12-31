@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <enum id="org.gnome.shell.extensions.gnome-blend-night-light.ScheduleMode">
+    <value nick="automatic" value="0"/>
+    <value nick="manual" value="1"/>
+    <value nick="always" value="2"/>
+  </enum>
+
+  <schema id="org.gnome.shell.extensions.gnome-blend-night-light"
+          path="/org/gnome/shell/extensions/gnome-blend-night-light/">
+    <key name="enabled" type="b">
+      <default>true</default>
+      <summary>Enable Night Light</summary>
+      <description>Whether Night Light is enabled.</description>
+    </key>
+    <key name="temperature" type="i">
+      <range min="1700" max="6500"/>
+      <default>2700</default>
+      <summary>Color temperature (Kelvin)</summary>
+      <description>Target color temperature in Kelvin (1700 warm to 6500 neutral).</description>
+    </key>
+    <key name="schedule-mode" enum="org.gnome.shell.extensions.gnome-blend-night-light.ScheduleMode">
+      <default>'automatic'</default>
+      <summary>Schedule mode</summary>
+      <description>Sunset to Sunrise (automatic), Manual Schedule (manual), or Always On (always).</description>
+    </key>
+    <key name="schedule-start" type="d">
+      <range min="0.0" max="24.0"/>
+      <default>20.0</default>
+      <summary>Manual schedule start hour</summary>
+      <description>Hour of day (0-24) when Night Light starts fading in.</description>
+    </key>
+    <key name="schedule-end" type="d">
+      <range min="0.0" max="24.0"/>
+      <default>6.0</default>
+      <summary>Manual schedule end hour</summary>
+      <description>Hour of day (0-24) when Night Light finishes fading out.</description>
+    </key>
+    <key name="use-manual-location" type="b">
+      <default>false</default>
+      <summary>Use manual coordinates</summary>
+      <description>Use manual latitude and longitude for sunrise/sunset instead of GNOME Location Services.</description>
+    </key>
+    <key name="manual-latitude" type="d">
+      <range min="-90.0" max="90.0"/>
+      <default>37.7749</default>
+      <summary>Manual latitude</summary>
+      <description>Latitude in decimal degrees (positive North, negative South).</description>
+    </key>
+    <key name="manual-longitude" type="d">
+      <range min="-180.0" max="180.0"/>
+      <default>-122.4194</default>
+      <summary>Manual longitude</summary>
+      <description>Longitude in decimal degrees (positive East, negative West).</description>
+    </key>
+  </schema>
+</schemalist>
