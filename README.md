@@ -34,7 +34,7 @@ Instead of redirecting the desktop into an offscreen framebuffer (`Clutter.Offsc
 ## Installation
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/waynelloyd/gnome-blend-night-light.git
 cd gnome-blend-night-light
 ./install.sh
 ```

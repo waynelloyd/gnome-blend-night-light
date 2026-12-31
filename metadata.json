@@ -6,5 +6,6 @@
     "50"
   ],
   "settings-schema": "org.gnome.shell.extensions.gnome-blend-night-light",
+  "url": "https://github.com/waynelloyd/gnome-blend-night-light",
   "version": 1
 }
