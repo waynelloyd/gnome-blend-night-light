@@ -1,7 +1,7 @@
 {
   "uuid": "gnome-blend-night-light@waynelloyd.github.com",
   "name": "GNOME Blend Night Light",
-  "description": "Working Night Light for GNOME 50 on Apple Silicon Macs (Gravity Linux, Fedora Asahi Remix) and other displays where built-in Night Light isn't supported. Includes a Quick Settings color temperature slider and automatic sunrise-to-sunset scheduling.",
+  "description": "Brings native-feeling Night Light to GNOME 50 on Apple Silicon Macs (tested on Gravity Linux 44; should also work on Fedora Asahi Remix 44) and other Wayland displays where built-in Night Light isn't supported.\n\nFeatures:\n• Quick Settings Night Light toggle with a live color temperature slider (1700 K – 6500 K)\n• Sunset to Sunrise scheduling via GNOME Location Services or offline manual coordinates\n• Manual Schedule and Always On modes\n• Smooth twilight transitions with zero cursor ghosting\n• Automatically stands down if official GNOME/Mutter Night Light support becomes available\n\nNote: KDE Plasma already supports Night Color natively; this extension is for GNOME 50 only.",
   "shell-version": [
     "50"
   ],
